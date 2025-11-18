@@ -48,15 +48,15 @@ const Property = async ({params}) => {
     return (
         <div className="property">
             <div className = "property-image-container">
-                {property.images && (
+                {property.images && property.images.length > 0 && property.images.map((image) => (
                     <ImageCard
-                        key={property.images.id}
-                        url={property.images.url}
-                        fileName={property.images.fileName}
+                        key={image.id}
+                        url={image.url}
+                        fileName={image.fileName}
                         width={2000}
                         height={550}
                     />
-                )}
+                ))}
             </div>
             <div className = "property-info-container">
                 <h1>{property.name}</h1>

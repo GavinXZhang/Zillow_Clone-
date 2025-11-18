@@ -10,8 +10,9 @@ const Grid = ({properties}) => {
 
         const setInputAndMapLocations = (value) => {
         setInput(value);
-        setHouses(properties.filter(property => property.name.toLowerCase().includes(value.toLowerCase())));
-        setLocations(houses.map(property => property.location));
+        const filteredHouses = properties.filter(property => property.name.toLowerCase().includes(value.toLowerCase()));
+        setHouses(filteredHouses);
+        setLocations(filteredHouses.map(property => property.location));
         }
         
     return (
